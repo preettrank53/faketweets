@@ -101,7 +101,7 @@ export function TweetPreview({
                 ? Math.round(exportDimensions.height * fitRatio)
                 : undefined,
           }}
-          className="relative shrink-0"
+          className="relative shrink-0 shadow-sm ring-1 ring-slate-300/80"
         >
           {/* Transform wrapper for responsive viewport fit */}
           <div
@@ -176,7 +176,7 @@ export function TweetPreview({
 
                 <div className="min-w-0 flex-1">
                   <div
-                    className="flex items-center"
+                    className="flex flex-wrap items-center"
                     style={{ gap: Math.max(4, Math.round(4 * s)) }}
                   >
                     <span
@@ -185,7 +185,7 @@ export function TweetPreview({
                         lineHeight: 1.25,
                         color: primaryText,
                       }}
-                      className="font-bold truncate"
+                      className="font-bold break-words"
                     >
                       {displayName}
                     </span>
@@ -200,7 +200,7 @@ export function TweetPreview({
                       color: secondaryText,
                       marginTop: Math.max(1, Math.round(2 * s)),
                     }}
-                    className="truncate"
+                    className="break-words"
                   >
                     @{cleanUsername}
                   </div>

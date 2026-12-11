@@ -225,9 +225,19 @@ export function CustomizationControls({
           </span>
           <button
             type="button"
-            onClick={() =>
-              updateField("linkOuterSpacing", !settings.linkOuterSpacing)
-            }
+            onClick={() => {
+              const nextLinked = !settings.linkOuterSpacing;
+              if (nextLinked) {
+                const v = settings.outerSpacing.top;
+                onChange({
+                  ...settings,
+                  linkOuterSpacing: true,
+                  outerSpacing: { top: v, right: v, bottom: v, left: v },
+                });
+              } else {
+                updateField("linkOuterSpacing", false);
+              }
+            }}
             className="text-xs font-medium text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
           >
             {settings.linkOuterSpacing ? "Customize each side" : "Link all sides"}
