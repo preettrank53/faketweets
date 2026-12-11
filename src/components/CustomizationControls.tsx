@@ -103,6 +103,61 @@ export function CustomizationControls({
         </button>
       </div>
 
+      {/* Appearance: Theme & Card Border */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-slate-100">
+        <div>
+          <span className="block text-xs font-medium text-slate-700 mb-1.5">
+            Theme
+          </span>
+          <div className="grid grid-cols-2 rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+            <button
+              type="button"
+              onClick={() => updateField("theme", "light")}
+              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                settings.theme === "light"
+                  ? "bg-white text-slate-900 shadow-xs"
+                  : "text-slate-500 hover:text-slate-800"
+              }`}
+            >
+              White
+            </button>
+            <button
+              type="button"
+              onClick={() => updateField("theme", "dark")}
+              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                settings.theme === "dark"
+                  ? "bg-slate-900 text-white shadow-xs"
+                  : "text-slate-500 hover:text-slate-800"
+              }`}
+            >
+              Black
+            </button>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between sm:flex-col sm:items-start sm:justify-start">
+          <span className="text-xs font-medium text-slate-700 sm:mb-2">
+            Card border
+          </span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={settings.showBorder}
+            aria-label="Toggle card border"
+            onClick={() => updateField("showBorder", !settings.showBorder)}
+            className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
+              settings.showBorder ? "bg-slate-900" : "bg-slate-200"
+            }`}
+          >
+            <span
+              className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition-transform ${
+                settings.showBorder ? "translate-x-4" : "translate-x-0"
+              }`}
+            />
+          </button>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3.5">
         <SliderRow
           id="ctrl-card-width"

@@ -101,7 +101,7 @@ export function TweetGenerator() {
       const dataUrl = await toPng(node, {
         cacheBust: true,
         pixelRatio: 2,
-        backgroundColor: "#FFFFFF",
+        backgroundColor: settings.theme === "dark" ? "#000000" : "#FFFFFF",
         width,
         height,
       });

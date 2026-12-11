@@ -11,6 +11,8 @@ export interface OuterSpacing {
   left: number;
 }
 
+export type TweetTheme = "light" | "dark";
+
 export interface TweetSettings {
   cardWidth: number;
   scale: number;
@@ -20,6 +22,8 @@ export interface TweetSettings {
   lineHeight: number;
   outerSpacing: OuterSpacing;
   linkOuterSpacing: boolean;
+  theme: TweetTheme;
+  showBorder: boolean;
 }
 
 export const DEFAULT_PROFILE: ProfileData = {
@@ -42,6 +46,8 @@ export const DEFAULT_SETTINGS: TweetSettings = {
     left: 32,
   },
   linkOuterSpacing: true,
+  theme: "light",
+  showBorder: true,
 };
 
 export const DEFAULT_TWEET_TEXT =

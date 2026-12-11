@@ -195,6 +195,14 @@ export function loadSettings(): TweetSettings {
         typeof parsed.linkOuterSpacing === "boolean"
           ? parsed.linkOuterSpacing
           : DEFAULT_SETTINGS.linkOuterSpacing,
+      theme:
+        parsed.theme === "light" || parsed.theme === "dark"
+          ? parsed.theme
+          : DEFAULT_SETTINGS.theme,
+      showBorder:
+        typeof parsed.showBorder === "boolean"
+          ? parsed.showBorder
+          : DEFAULT_SETTINGS.showBorder,
     };
   } catch {
     return DEFAULT_SETTINGS;

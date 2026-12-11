@@ -73,6 +73,16 @@ export function TweetPreview({
   const cleanUsername = profile.username.replace(/^@+/, "").trim() || "username";
   const displayName = profile.displayName.trim() || "Your Name";
 
+  const isDark = settings.theme === "dark";
+  const canvasBg = isDark ? "#000000" : "#FFFFFF";
+  const cardBg = isDark ? "#000000" : "#FFFFFF";
+  const primaryText = isDark ? "#E7E9EA" : "#0F1419";
+  const secondaryText = isDark ? "#71767B" : "#536471";
+  const placeholderText = isDark ? "#71767B" : "#94A3B8";
+  const borderColor = isDark ? "#2F3336" : "#E5E7EB";
+  const avatarBg = isDark ? "#16181C" : "#F1F5F9";
+  const avatarBorder = isDark ? "#2F3336" : "#E2E8F0";
+
   return (
     <div className="flex flex-col items-center w-full">
       {/* Viewport container that prevents horizontal overflow on mobile/small screens */}
@@ -109,7 +119,7 @@ export function TweetPreview({
                 paddingRight: settings.outerSpacing.right,
                 paddingBottom: settings.outerSpacing.bottom,
                 paddingLeft: settings.outerSpacing.left,
-                backgroundColor: "#FFFFFF",
+                backgroundColor: canvasBg,
                 fontFamily:
                   'var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
               }}
@@ -121,8 +131,8 @@ export function TweetPreview({
                 width: scaledCardWidth,
                 padding: scaledPadding,
                 borderRadius: scaledBorderRadius,
-                backgroundColor: "#FFFFFF",
-                border: "1px solid #E5E7EB",
+                backgroundColor: cardBg,
+                border: settings.showBorder ? `1px solid ${borderColor}` : "none",
               }}
               className="box-border"
             >
@@ -139,16 +149,20 @@ export function TweetPreview({
                     style={{
                       width: scaledAvatarSize,
                       height: scaledAvatarSize,
+                      backgroundColor: avatarBg,
                     }}
-                    className="rounded-full object-cover shrink-0 bg-slate-100"
+                    className="rounded-full object-cover shrink-0"
                   />
                 ) : (
                   <div
                     style={{
                       width: scaledAvatarSize,
                       height: scaledAvatarSize,
+                      backgroundColor: avatarBg,
+                      border: `1px solid ${avatarBorder}`,
+                      color: secondaryText,
                     }}
-                    className="rounded-full shrink-0 bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400"
+                    className="rounded-full shrink-0 flex items-center justify-center"
                   >
                     <User
                       style={{
@@ -169,7 +183,7 @@ export function TweetPreview({
                       style={{
                         fontSize: scaledNameSize,
                         lineHeight: 1.25,
-                        color: "#0F1419",
+                        color: primaryText,
                       }}
                       className="font-bold truncate"
                     >
@@ -183,7 +197,7 @@ export function TweetPreview({
                     style={{
                       fontSize: scaledUsernameSize,
                       lineHeight: 1.25,
-                      color: "#536471",
+                      color: secondaryText,
                       marginTop: Math.max(1, Math.round(2 * s)),
                     }}
                     className="truncate"
@@ -199,7 +213,7 @@ export function TweetPreview({
                   marginTop: scaledBodyMarginTop,
                   fontSize: scaledFontSize,
                   lineHeight: settings.lineHeight,
-                  color: tweetText.length > 0 ? "#0F1419" : "#94A3B8",
+                  color: tweetText.length > 0 ? primaryText : placeholderText,
                   overflowWrap: "anywhere",
                   wordBreak: "break-word",
                 }}
