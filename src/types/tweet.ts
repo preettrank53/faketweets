@@ -13,6 +13,8 @@ export interface OuterSpacing {
 
 export type TweetTheme = "light" | "dark";
 
+export type AspectRatioPreset = "auto" | "1:1" | "9:16" | "4:5" | "16:9";
+
 export interface TweetSettings {
   cardWidth: number;
   scale: number;
@@ -24,6 +26,7 @@ export interface TweetSettings {
   linkOuterSpacing: boolean;
   theme: TweetTheme;
   showBorder: boolean;
+  aspectRatio: AspectRatioPreset;
 }
 
 export const DEFAULT_PROFILE: ProfileData = {
@@ -48,6 +51,7 @@ export const DEFAULT_SETTINGS: TweetSettings = {
   linkOuterSpacing: true,
   theme: "light",
   showBorder: true,
+  aspectRatio: "auto",
 };
 
 export const DEFAULT_TWEET_TEXT =

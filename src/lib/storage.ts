@@ -203,6 +203,14 @@ export function loadSettings(): TweetSettings {
         typeof parsed.showBorder === "boolean"
           ? parsed.showBorder
           : DEFAULT_SETTINGS.showBorder,
+      aspectRatio:
+        parsed.aspectRatio === "auto" ||
+        parsed.aspectRatio === "1:1" ||
+        parsed.aspectRatio === "9:16" ||
+        parsed.aspectRatio === "4:5" ||
+        parsed.aspectRatio === "16:9"
+          ? parsed.aspectRatio
+          : DEFAULT_SETTINGS.aspectRatio,
     };
   } catch {
     return DEFAULT_SETTINGS;

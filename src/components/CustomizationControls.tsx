@@ -3,10 +3,19 @@
 import React from "react";
 import { RotateCcw } from "lucide-react";
 import {
+  AspectRatioPreset,
   DEFAULT_SETTINGS,
   OuterSpacing,
   TweetSettings,
 } from "@/types/tweet";
+
+const FORMAT_OPTIONS: { value: AspectRatioPreset; label: string }[] = [
+  { value: "auto", label: "Auto" },
+  { value: "1:1", label: "1:1" },
+  { value: "9:16", label: "9:16 TikTok" },
+  { value: "4:5", label: "4:5" },
+  { value: "16:9", label: "16:9" },
+];
 
 interface CustomizationControlsProps {
   settings: TweetSettings;
@@ -155,6 +164,28 @@ export function CustomizationControls({
               }`}
             />
           </button>
+        </div>
+
+        <div className="sm:col-span-2">
+          <span className="block text-xs font-medium text-slate-700 mb-1.5">
+            Format
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {FORMAT_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => updateField("aspectRatio", opt.value)}
+                className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                  settings.aspectRatio === opt.value
+                    ? "border-slate-900 bg-slate-900 text-white"
+                    : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
