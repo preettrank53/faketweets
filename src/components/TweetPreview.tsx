@@ -121,7 +121,7 @@ export function TweetPreview({
                 paddingLeft: settings.outerSpacing.left,
                 backgroundColor: canvasBg,
                 fontFamily:
-                  'var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+                  'var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
               }}
               className="box-border select-none"
             >
