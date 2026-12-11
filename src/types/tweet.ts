@@ -27,6 +27,7 @@ export interface TweetSettings {
   theme: TweetTheme;
   showBorder: boolean;
   aspectRatio: AspectRatioPreset;
+  isLocked: boolean;
 }
 
 export const DEFAULT_PROFILE: ProfileData = {
@@ -52,6 +53,7 @@ export const DEFAULT_SETTINGS: TweetSettings = {
   theme: "light",
   showBorder: true,
   aspectRatio: "auto",
+  isLocked: false,
 };
 
 export const DEFAULT_TWEET_TEXT =

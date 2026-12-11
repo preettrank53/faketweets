@@ -211,6 +211,10 @@ export function loadSettings(): TweetSettings {
         parsed.aspectRatio === "16:9"
           ? parsed.aspectRatio
           : DEFAULT_SETTINGS.aspectRatio,
+      isLocked:
+        typeof parsed.isLocked === "boolean"
+          ? parsed.isLocked
+          : DEFAULT_SETTINGS.isLocked,
     };
   } catch {
     return DEFAULT_SETTINGS;

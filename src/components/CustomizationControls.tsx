@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { RotateCcw } from "lucide-react";
+import { Lock, RotateCcw, Unlock } from "lucide-react";
 import {
   AspectRatioPreset,
   DEFAULT_SETTINGS,
@@ -30,6 +30,7 @@ interface SliderRowProps {
   max: number;
   step?: number;
   unit?: string;
+  disabled?: boolean;
   onChange: (val: number) => void;
 }
 
@@ -41,6 +42,7 @@ function SliderRow({
   max,
   step = 1,
   unit = "px",
+  disabled = false,
   onChange,
 }: SliderRowProps) {
   return (
@@ -61,8 +63,9 @@ function SliderRow({
         max={max}
         step={step}
         value={value}
+        disabled={disabled}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full h-1.5 rounded-lg appearance-none cursor-pointer bg-slate-200 accent-slate-900"
+        className="w-full h-1.5 rounded-lg appearance-none cursor-pointer disabled:cursor-not-allowed bg-slate-200 accent-slate-900"
       />
     </div>
   );
@@ -96,22 +99,55 @@ export function CustomizationControls({
     });
   };
 
+  const locked = settings.isLocked;
+
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-4 space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
           Size &amp; Spacing
         </h2>
-        <button
-          type="button"
-          onClick={() => onChange(DEFAULT_SETTINGS)}
-          className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
-        >
-          <RotateCcw className="h-3 w-3" />
-          Reset
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => updateField("isLocked", !locked)}
+            aria-pressed={locked}
+            className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-medium transition-colors cursor-pointer ${
+              locked
+                ? "border-slate-900 bg-slate-900 text-white hover:bg-slate-800"
+                : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+            }`}
+          >
+            {locked ? (
+              <>
+                <Lock className="h-3 w-3" />
+                Locked
+              </>
+            ) : (
+              <>
+                <Unlock className="h-3 w-3" />
+                Lock
+              </>
+            )}
+          </button>
+          <button
+            type="button"
+            disabled={locked}
+            onClick={() => onChange(DEFAULT_SETTINGS)}
+            className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+          >
+            <RotateCcw className="h-3 w-3" />
+            Reset
+          </button>
+        </div>
       </div>
 
+      <div
+        className={`space-y-4 transition-opacity ${
+          locked ? "opacity-55 pointer-events-none select-none" : ""
+        }`}
+        aria-disabled={locked}
+      >
       {/* Appearance: Theme & Card Border */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-slate-100">
         <div>
@@ -197,6 +233,7 @@ export function CustomizationControls({
           min={320}
           max={720}
           step={4}
+          disabled={locked}
           onChange={(v) => updateField("cardWidth", v)}
         />
         <SliderRow
@@ -207,6 +244,7 @@ export function CustomizationControls({
           max={1.6}
           step={0.05}
           unit="x"
+          disabled={locked}
           onChange={(v) => updateField("scale", v)}
         />
         <SliderRow
@@ -216,6 +254,7 @@ export function CustomizationControls({
           min={13}
           max={28}
           step={1}
+          disabled={locked}
           onChange={(v) => updateField("fontSize", v)}
         />
         <SliderRow
@@ -225,6 +264,7 @@ export function CustomizationControls({
           min={32}
           max={72}
           step={2}
+          disabled={locked}
           onChange={(v) => updateField("avatarSize", v)}
         />
         <SliderRow
@@ -234,6 +274,7 @@ export function CustomizationControls({
           min={12}
           max={48}
           step={2}
+          disabled={locked}
           onChange={(v) => updateField("padding", v)}
         />
         <SliderRow
@@ -244,6 +285,7 @@ export function CustomizationControls({
           max={2.0}
           step={0.05}
           unit=""
+          disabled={locked}
           onChange={(v) => updateField("lineHeight", v)}
         />
       </div>
@@ -256,6 +298,7 @@ export function CustomizationControls({
           </span>
           <button
             type="button"
+            disabled={locked}
             onClick={() => {
               const nextLinked = !settings.linkOuterSpacing;
               if (nextLinked) {
@@ -283,6 +326,7 @@ export function CustomizationControls({
             min={0}
             max={120}
             step={2}
+            disabled={locked}
             onChange={updateAllOuter}
           />
         ) : (
@@ -294,6 +338,7 @@ export function CustomizationControls({
               min={0}
               max={120}
               step={2}
+              disabled={locked}
               onChange={(v) => updateOuterSide("top", v)}
             />
             <SliderRow
@@ -303,6 +348,7 @@ export function CustomizationControls({
               min={0}
               max={120}
               step={2}
+              disabled={locked}
               onChange={(v) => updateOuterSide("bottom", v)}
             />
             <SliderRow
@@ -312,6 +358,7 @@ export function CustomizationControls({
               min={0}
               max={120}
               step={2}
+              disabled={locked}
               onChange={(v) => updateOuterSide("left", v)}
             />
             <SliderRow
@@ -321,10 +368,12 @@ export function CustomizationControls({
               min={0}
               max={120}
               step={2}
+              disabled={locked}
               onChange={(v) => updateOuterSide("right", v)}
             />
           </div>
         )}
+      </div>
       </div>
     </section>
   );
