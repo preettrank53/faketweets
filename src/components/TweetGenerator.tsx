@@ -135,10 +135,10 @@ export function TweetGenerator() {
         <TweetComposer value={tweetText} onChange={handleTweetTextChange} />
       </div>
 
-      {/* Right Column on Desktop (sticky), Middle on Mobile: Single Live Preview */}
-      <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-8">
-        <div className="rounded-xl border border-slate-200 bg-slate-100/70 p-4 sm:p-6 min-h-[300px] lg:min-h-[440px] flex flex-col justify-center">
-          <div className="mb-3 sm:mb-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
+      {/* Right Column on Desktop (sticky), Top Sticky on Mobile: Single Live Preview */}
+      <div className="order-first lg:order-none sticky top-2 z-20 lg:static lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-6">
+        <div className="rounded-xl border border-slate-200 bg-slate-100/95 backdrop-blur-xs p-3 sm:p-5 lg:min-h-[420px] flex flex-col justify-center shadow-sm lg:shadow-none">
+          <div className="mb-2 sm:mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
             Live Preview
           </div>
           <TweetPreview

@@ -168,7 +168,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 overflow-x-hidden">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

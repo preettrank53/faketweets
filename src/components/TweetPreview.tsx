@@ -20,7 +20,8 @@ const ASPECT_RATIOS: Record<Exclude<AspectRatioPreset, "auto">, number> = {
   "16:9": 16 / 9,
 };
 
-const MAX_PREVIEW_HEIGHT = 560;
+const DESKTOP_MAX_PREVIEW_HEIGHT = 540;
+const MOBILE_MAX_PREVIEW_HEIGHT = 220;
 
 export function TweetPreview({
   profile,
@@ -32,6 +33,9 @@ export function TweetPreview({
   const containerRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLElement>(null);
   const [availableWidth, setAvailableWidth] = useState<number>(0);
+  const [maxPreviewHeight, setMaxPreviewHeight] = useState<number>(
+    DESKTOP_MAX_PREVIEW_HEIGHT
+  );
   const [cardHeight, setCardHeight] = useState<number>(0);
 
   const s = settings.scale;
@@ -68,7 +72,7 @@ export function TweetPreview({
   let fitRatio = 1;
   if (availableWidth > 0 && canvasWidth > 0 && canvasHeight > 0) {
     const widthRatio = availableWidth / canvasWidth;
-    const heightRatio = MAX_PREVIEW_HEIGHT / canvasHeight;
+    const heightRatio = maxPreviewHeight / canvasHeight;
     fitRatio = Math.min(1, widthRatio, heightRatio);
   }
 
@@ -80,6 +84,11 @@ export function TweetPreview({
     const updateMeasurements = () => {
       setAvailableWidth(container.clientWidth);
       setCardHeight(cardEl.offsetHeight);
+      setMaxPreviewHeight(
+        window.innerWidth < 1024
+          ? MOBILE_MAX_PREVIEW_HEIGHT
+          : DESKTOP_MAX_PREVIEW_HEIGHT
+      );
     };
 
     updateMeasurements();
