@@ -1,15 +1,19 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Link from "next/link";
 import { Pencil, Trash2, Upload, User, Check } from "lucide-react";
-import { ProfileData } from "@/types/tweet";
+import { ProfileData, SavedProfile } from "@/types/tweet";
 import { VerifiedBadge } from "./VerifiedBadge";
 
 interface ProfileSectionProps {
   profile: ProfileData;
+  profiles?: SavedProfile[];
+  activeProfileId?: string;
   avatarUrl: string | null;
   defaultOpen?: boolean;
   onProfileChange: (next: ProfileData) => void;
+  onSelectProfile?: (id: string) => void;
   onAvatarChange: (dataUrl: string) => void;
   onAvatarRemove: () => void;
 }
@@ -62,9 +66,12 @@ function resizeImageToDataUrl(file: File, maxSize = 512): Promise<string> {
 
 export function ProfileSection({
   profile,
+  profiles = [],
+  activeProfileId,
   avatarUrl,
   defaultOpen = false,
   onProfileChange,
+  onSelectProfile,
   onAvatarChange,
   onAvatarRemove,
 }: ProfileSectionProps) {
@@ -124,24 +131,54 @@ export function ProfileSection({
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setIsEditing((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 active:bg-slate-100 transition-colors shrink-0 cursor-pointer"
-        >
-          {isEditing ? (
-            <>
-              <Check className="h-3.5 w-3.5 text-emerald-600" />
-              Done
-            </>
-          ) : (
-            <>
-              <Pencil className="h-3.5 w-3.5 text-slate-500" />
-              Edit Profile
-            </>
-          )}
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <Link
+            href="/profiles"
+            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"
+          >
+            All
+          </Link>
+          <button
+            type="button"
+            onClick={() => setIsEditing((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 active:bg-slate-100 transition-colors shrink-0 cursor-pointer"
+          >
+            {isEditing ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                Done
+              </>
+            ) : (
+              <>
+                <Pencil className="h-3.5 w-3.5 text-slate-500" />
+                Edit
+              </>
+            )}
+          </button>
+        </div>
       </div>
+
+      {profiles.length > 1 && onSelectProfile && (
+        <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto">
+          {profiles.map((p) => {
+            const isCurrent = p.id === activeProfileId;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => onSelectProfile(p.id)}
+                className={`rounded-md px-2 py-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  isCurrent
+                    ? "bg-slate-900 text-white"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
+                }`}
+              >
+                {p.displayName.trim() || "Profile"}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {isEditing && (
         <div className="mt-4 pt-4 border-t border-slate-100 space-y-3.5">

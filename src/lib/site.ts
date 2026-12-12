@@ -17,8 +17,8 @@ export function getSiteUrl(): string {
   return "https://faketweets.vercel.app";
 }
 
-export const SITE_NAME = "Tweet Mockup Generator";
+export const SITE_NAME = "Tweet Mockup Studio";
 export const SITE_TITLE =
   "Free Tweet Mockup Generator — No Sign-Up, Instant PNG";
 export const SITE_DESCRIPTION =
-  "Create realistic X/Twitter post mockups in your browser with no sign-up. Save your profile locally, customize size, theme, and format, and export crisp 2x PNGs.";
+  "Create clean, realistic X/Twitter post mockups in your browser with no sign-up. Save profiles locally, pick aspect ratios, and copy or download crisp 2x PNGs.";

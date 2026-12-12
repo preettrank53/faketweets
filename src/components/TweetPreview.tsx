@@ -23,6 +23,43 @@ const ASPECT_RATIOS: Record<Exclude<AspectRatioPreset, "auto">, number> = {
 const DESKTOP_MAX_PREVIEW_HEIGHT = 540;
 const MOBILE_MAX_PREVIEW_HEIGHT = 220;
 
+const ENTITY_REGEX = /(https?:\/\/[^\s]+|@[a-zA-Z0-9_]+|#[a-zA-Z0-9_]+)/g;
+
+function renderHighlightedText(text: string, highlight: boolean) {
+  if (!highlight) return text;
+
+  const parts = text.split(ENTITY_REGEX);
+  return parts.map((part, idx) => {
+    if (
+      part.startsWith("@") ||
+      part.startsWith("#") ||
+      part.startsWith("http://") ||
+      part.startsWith("https://")
+    ) {
+      return (
+        <span key={idx} style={{ color: "#1D9BF0" }}>
+          {part}
+        </span>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+export function resolveCanvasBackground(settings: TweetSettings): string {
+  switch (settings.canvasBackground) {
+    case "transparent":
+      return "transparent";
+    case "light":
+      return "#FFFFFF";
+    case "dark":
+      return "#000000";
+    case "match":
+    default:
+      return settings.theme === "dark" ? "#000000" : "#FFFFFF";
+  }
+}
+
 export function TweetPreview({
   profile,
   avatarUrl,
@@ -104,7 +141,8 @@ export function TweetPreview({
   const displayName = profile.displayName.trim() || "Your Name";
 
   const isDark = settings.theme === "dark";
-  const canvasBg = isDark ? "#000000" : "#FFFFFF";
+  const isTransparent = settings.canvasBackground === "transparent";
+  const canvasBg = resolveCanvasBackground(settings);
   const cardBg = isDark ? "#000000" : "#FFFFFF";
   const primaryText = isDark ? "#E7E9EA" : "#0F1419";
   const secondaryText = isDark ? "#71767B" : "#536471";
@@ -130,6 +168,14 @@ export function TweetPreview({
               canvasHeight > 0
                 ? Math.round(canvasHeight * fitRatio)
                 : undefined,
+            backgroundImage: isTransparent
+              ? "linear-gradient(45deg, #e2e8f0 25%, transparent 25%), linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e2e8f0 75%), linear-gradient(-45deg, transparent 75%, #e2e8f0 75%)"
+              : undefined,
+            backgroundSize: isTransparent ? "16px 16px" : undefined,
+            backgroundPosition: isTransparent
+              ? "0 0, 0 8px, 8px -8px, -8px 0px"
+              : undefined,
+            backgroundColor: isTransparent ? "#ffffff" : undefined,
           }}
           className="relative shrink-0 shadow-sm ring-1 ring-slate-300/80"
         >
@@ -258,7 +304,7 @@ export function TweetPreview({
                   className="whitespace-pre-wrap"
                 >
                   {tweetText.length > 0
-                    ? tweetText
+                    ? renderHighlightedText(tweetText, settings.highlightEntities)
                     : "Your tweet text will appear here..."}
                 </div>
               </article>
@@ -269,13 +315,18 @@ export function TweetPreview({
 
       {/* Subtle dimension indicator */}
       {canvasWidth > 0 && canvasHeight > 0 && (
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
+        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
           <span>
             Export: {canvasWidth * 2} × {canvasHeight * 2} px
           </span>
+          {isTransparent && (
+            <span className="rounded bg-slate-200/70 px-1.5 py-0.5 text-[11px] text-slate-600">
+              Transparent PNG
+            </span>
+          )}
           {fitRatio < 1 && (
             <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-500">
-              Preview scaled {Math.round(fitRatio * 100)}% to fit
+              Preview {Math.round(fitRatio * 100)}%
             </span>
           )}
         </div>

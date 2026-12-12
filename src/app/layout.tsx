@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { TopNavbar } from "@/components/layout/TopNavbar";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import {
   getSiteUrl,
   SITE_DESCRIPTION,
@@ -36,12 +38,11 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   keywords: [
     "tweet mockup generator",
-    "fake tweet generator",
     "x post mockup",
-    "twitter post generator",
+    "social post mockup",
     "tweet image generator",
     "no sign up tweet generator",
-    "tiktok tweet screenshot",
+    "vertical tweet mockup",
   ],
   alternates: {
     canonical: "/",
@@ -82,8 +83,10 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#F8FAFC] text-slate-900">
-        {children}
+      <body className="min-h-full flex flex-col bg-[#F8FAFC] text-slate-900">
+        <TopNavbar />
+        <div className="flex-1">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );
